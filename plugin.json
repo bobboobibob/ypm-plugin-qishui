@@ -1,0 +1,108 @@
+{
+  "id": "alcolife.qishui",
+  "name": "汽水音乐",
+  "version": "0.1.0",
+  "minAppVersion": "3.1.0",
+  "main": "index.js",
+  "author": "AlcoLife",
+  "repository": "https://github.com/bobboobibob/ypm-plugin-qishui",
+  "description": "汽水音乐音乐源：支持扫码登录、个人曲库、推荐电台与逐字歌词。非官方插件，由 Neon 生成。",
+  "playback": "stream",
+  "permissions": {
+    "network": [
+      "api.qishui.com",
+      "beta-luna.douyin.com",
+      "103.236.75.83",
+      "127.0.0.1",
+      "localhost",
+      "*.douyin.com",
+      "*.qishui.com",
+      "*.douyinvod.com",
+      "*.bytedance.com",
+      "*.bytedance.net",
+      "*.bytecdn.cn",
+      "*.bytecdntp.com",
+      "*.snssdk.com",
+      "*.byted.org",
+      "*.bytevcloud.com",
+      "*.bytedanceapi.com",
+      "*.zijieapi.com",
+      "*.volccdn.com",
+      "*.douyincdn.com",
+      "*.toutiaovod.com",
+      "*.byteimg.com",
+      "*.pstatp.com",
+      "*.ixigua.com",
+      "*.douyinpic.com"
+    ],
+    "process": [
+      "bin/darwin-arm64/qishui-login"
+    ]
+  },
+  "settings": [
+    {
+      "key": "cookie",
+      "type": "password",
+      "label": "登录凭证（可选）",
+      "help": "优先使用填写的汽水音乐 Cookie。留空时可以扫码登录。"
+    },
+    {
+      "key": "quality",
+      "type": "select",
+      "label": "优先音质",
+      "options": [
+        {
+          "value": "",
+          "label": "跟随播放器"
+        },
+        {
+          "value": "standard",
+          "label": "标准"
+        },
+        {
+          "value": "high",
+          "label": "高音质"
+        },
+        {
+          "value": "lossless",
+          "label": "无损"
+        }
+      ],
+      "help": "开启本机程序权限后支持硬件加速解密及无损音质；未开启时超过 24 MB 的加密无损会自动回落到高音质。"
+    },
+    {
+      "key": "signerUrl",
+      "type": "text",
+      "label": "签名服务地址（可选）",
+      "help": "用于获取完整会员播放流、曲库搜索与歌单编辑。留空使用默认公共签名服务。"
+    },
+    {
+      "key": "signerToken",
+      "type": "password",
+      "label": "签名服务令牌（可选）",
+      "help": "自定义签名服务所需的 Bearer Token。使用默认签名服务时留空即可。"
+    }
+  ],
+  "navigation": [
+    {
+      "builtin": "home"
+    },
+    {
+      "builtin": "liked"
+    },
+    {
+      "builtin": "savedAlbums"
+    },
+    {
+      "title": "排行榜",
+      "page": "charts"
+    }
+  ],
+  "searchKinds": [
+    "tracks",
+    "albums",
+    "artists",
+    "playlists"
+  ],
+  "icon": "qishui-logo.png"
+}
